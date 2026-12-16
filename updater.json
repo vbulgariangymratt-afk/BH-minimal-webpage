@@ -1,18 +1,18 @@
 {
-  "version": "3.0.12",
-  "notes": "Backbone Hierarchy update v3.0.12",
-  "pub_date": "2026-11-10T22:28:55.757Z",
+  "version": "3.0.13",
+  "notes": "Backbone Hierarchy update v3.0.13",
+  "pub_date": "2026-12-16T18:59:19.792Z",
   "platforms": {
     "windows-x86_64": {
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUHV6WklVUFB3d1hwTkRqeHVQUm5LVC84VHdzcjVQZjZRWVdUVFJVV3N4dGRPcER6UFJ2eUdtM2g1RSs5Wk9VRUZKczcwdkcwK3djM0NRbVhuaVVyTU1GZzU1cG9nMkFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg3NzkzNjg0CWZpbGU6QmFja2JvbmUgSGllcmFyY2h5XzMuMC44X3g2NC1zZXR1cC5leGUKVE5oSFUxVmZ2NXdHS3ZjaVlBTHpHbGt4S0NQQWxSRERyOStWMS8zdnpKa3VuSkVDN09Eb01udGZtOFdLVE1KQmI2SWticEhxczdQcTVnT3NVRGJaQ1E9PQo=",
       "url": "https://github.com/vbulgariangymratt-afk/Backbone-s-minimal-webpage/releases/download/latest/Backbone-Setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT3BpajhLS1V5eEM3b1ZydGloWWh3UjBwU0x1UkZVc3c4MVRTcEhxUThMMFJGWis4SUovUHZCR2prcHJsc0R6MnlMOFMrVXFkejBEOERaalZWNWNPY2N5VDVPSEpIdlFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0MzQ5NzM1CWZpbGU6QmFja2JvbmUgSGllcmFyY2h5LmFwcC50YXIuZ3oKaDI4ejV5N0YvUzZZaXpYMGtDK1VtU1pnVnArWWtoWDMzTUVhWitoMGFvRjZwMUpLaE5Xa0tadkhPOU5PaGsrTzBHNmszZXk3RTMzNVl2bXlvWm9OQ1E9PQo=",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT3BpajhLS1V5eEprMEwrVVZJOGFyamYrRk5Zb0hLV0tSZEpaSkY0RHpRaTVabXg4U2VxZjNnY0Y3RDZTdm5wckZ1OUVoSUZxeHMxZXRBMEJWQlRZTCtrU1hPbjJWUkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDQ3NTU5CWZpbGU6QmFja2JvbmUgSGllcmFyY2h5LmFwcC50YXIuZ3oKc1dTZjRicnV6c2taVUN5ejlucTdEd3BPcFNXbUhTYm9jeUhGRndrRXJJb3V6dWtmeEVISXh0ZHBKNXFiRmozT3NuT2doZDlBdjVMWE5zazVscG9NQlE9PQo=",
       "url": "https://github.com/vbulgariangymratt-afk/BH-minimal-webpage/releases/download/latest/Backbone-macOS.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT3BpajhLS1V5eEM3b1ZydGloWWh3UjBwU0x1UkZVc3c4MVRTcEhxUThMMFJGWis4SUovUHZCR2prcHJsc0R6MnlMOFMrVXFkejBEOERaalZWNWNPY2N5VDVPSEpIdlFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0MzQ5NzM1CWZpbGU6QmFja2JvbmUgSGllcmFyY2h5LmFwcC50YXIuZ3oKaDI4ejV5N0YvUzZZaXpYMGtDK1VtU1pnVnArWWtoWDMzTUVhWitoMGFvRjZwMUpLaE5Xa0tadkhPOU5PaGsrTzBHNmszZXk3RTMzNVl2bXlvWm9OQ1E9PQo=",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT3BpajhLS1V5eEprMEwrVVZJOGFyamYrRk5Zb0hLV0tSZEpaSkY0RHpRaTVabXg4U2VxZjNnY0Y3RDZTdm5wckZ1OUVoSUZxeHMxZXRBMEJWQlRZTCtrU1hPbjJWUkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDQ3NTU5CWZpbGU6QmFja2JvbmUgSGllcmFyY2h5LmFwcC50YXIuZ3oKc1dTZjRicnV6c2taVUN5ejlucTdEd3BPcFNXbUhTYm9jeUhGRndrRXJJb3V6dWtmeEVISXh0ZHBKNXFiRmozT3NuT2doZDlBdjVMWE5zazVscG9NQlE9PQo=",
       "url": "https://github.com/vbulgariangymratt-afk/BH-minimal-webpage/releases/download/latest/Backbone-macOS.tar.gz"
     }
   }
