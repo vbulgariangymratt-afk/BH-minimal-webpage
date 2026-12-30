@@ -42,7 +42,7 @@ export function SendToComputer() {
         onClick={handleSend}
         className="font-mono text-base sm:text-lg font-bold lowercase tracking-wider bg-red-500 text-black active:bg-white transition-colors rounded px-3 py-2 cursor-pointer"
       >
-        $ send-myself-the-link
+        $ send-link-to-my-desktop
       </button>
       <p role="status" className="font-mono text-xs text-white empty:hidden">
         {status === 'copied' && 'link copied, now paste it somewhere ur computer can see'}
