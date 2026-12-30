@@ -111,3 +111,21 @@
   transform-origin: right center;
   transform: translateY(-50%) scaleX(calc(0.6 + var(--effect, 0) * 0.6));
 }
+
+/* Tuck the labels away (ticks stay) where they'd cover content: the horizontal
+   handwriting section, and small laptop screens. Hovering brings them back. */
+.line-sidebar__text {
+  transition: opacity 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .line-sidebar[data-active-section='problems'] .line-sidebar__list:not(:hover) .line-sidebar__text {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .line-sidebar__list:not(:hover) .line-sidebar__text {
+    opacity: 0;
+  }
+}

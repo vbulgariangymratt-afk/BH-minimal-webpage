@@ -23,7 +23,7 @@ export const IMPORTANT_STATEMENTS: InfoStatement[] = [
   },
   {
     id: 'anti-copycats',
-    text: 'I wont reveal specific features here cuz there are a lot of copycats (who will charge u extra for a lesser version of this)',
+    text: 'I only show 1 screen here cuz there are a lot of copycats (who will charge u extra for a lesser version of this)',
   },
   {
     id: 'privacy-statement',

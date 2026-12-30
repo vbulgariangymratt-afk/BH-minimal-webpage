@@ -1,5 +1,6 @@
 import { Hero } from '@/components/hero/Hero';
 import { Problems } from '@/components/problems/Problems';
+import { AppPeek } from '@/components/app-peek/AppPeek';
 import { ConceptualStatement } from '@/components/concept/ConceptualStatement';
 import { ImportantStuff } from '@/components/info/ImportantStuff';
 import { Footer } from '@/components/footer/Footer';
@@ -15,6 +16,9 @@ export default function Home() {
         {/* 2.2 Brain Problems (Horizontal scroll + artwork carousel rolling over Hero) */}
         <Problems />
       </div>
+
+      {/* One real look at the app */}
+      <AppPeek />
 
       {/* 2.3 Conceptual Statement & Pricing (MONEEEEY) */}
       <ConceptualStatement />

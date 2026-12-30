@@ -42,7 +42,8 @@ export function ConceptHeadline({ scrollProgress, className = '' }: ConceptHeadl
           {char}
         </span>
       );
-    } else if (progress >= charThreshold - resolveWindow) {
+    } else if (progress > 0 && progress >= charThreshold - resolveWindow) {
+      // Skipped at progress 0 so the server and browser render the same letters
       const randomGlyph = CYPHER_GLYPHS[(globalIndex + Math.floor(progress * 100) + Math.floor(Math.random() * 10)) % CYPHER_GLYPHS.length];
       return (
         <span
@@ -68,7 +69,7 @@ export function ConceptHeadline({ scrollProgress, className = '' }: ConceptHeadl
   let charCounter = 0;
 
   return (
-    <div className={`relative w-full max-w-[90vw] sm:max-w-[70vw] md:max-w-[60vw] lg:max-w-[52vw] xl:max-w-[48vw] flex flex-col gap-4 sm:gap-6 pt-8 sm:pt-14 lg:pt-20 ${className}`}>
+    <div className={`relative w-full max-w-[90vw] sm:max-w-[70vw] md:max-w-[60vw] lg:max-w-[52vw] xl:max-w-[48vw] flex flex-col gap-4 sm:gap-6 pt-8 sm:pt-14 lg:pt-8 xl:pt-20 ${className}`}>
       <div
         className="absolute left-[-1.5rem] right-[5%] top-[4.5rem] bottom-[-1rem] pointer-events-none rounded-[40%] bg-black/[0.32] blur-3xl"
         aria-hidden="true"
@@ -111,8 +112,8 @@ export function ConceptHeadline({ scrollProgress, className = '' }: ConceptHeadl
       </div>
 
       {/* Micro Sub-copy with Fixed Clean Color */}
-      <p className="relative z-10 font-mono text-xs sm:text-sm text-zinc-300 max-w-md mt-2 leading-relaxed opacity-90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-        I like eating a lot, go to restaurants and shit, yk?
+      <p className="relative z-10 font-mono text-sm sm:text-base font-medium text-white max-w-md mt-2 leading-relaxed [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_0_14px_rgba(0,0,0,0.8)]">
+        thats how I picked the price
       </p>
     </div>
   );

@@ -67,6 +67,12 @@
 - Configured **OpenGraph & Twitter Card SEO metadata** in `src/app/layout.tsx`, dynamic SVG favicon (`src/app/icon.svg`), `src/app/robots.ts`, and `src/app/sitemap.ts`.
 - Started Next.js development server at `http://localhost:3000`.
 
+- **Buy Area & Phone Clarity Pass**: `ConceptPricing.tsx` now shows no-renewal, refund and pay/download/log-in notes (copy in `src/data/pricing.ts`), a solid red CTA and a soft backing shadow. Added `src/components/hero/SendToComputer.tsx` for phones (share sheet, falls back to copying the link; tracks `sent_to_computer`), and phones no longer show the desktop download links. `LineSidebar` labels tuck away over the handwriting section and on 768-1279px screens, and return on hover. Fixed the hydration mismatch in `ConceptHeadline.tsx`.
+
+- **App Peek & One-Sentence Explanation**: Added `src/components/app-peek/AppPeek.tsx` (one cropped timeline screenshot in a `david_derp.raw`-style window, between Problems and the buy area, shrunk to fit on phones) and a plain one-line summary under the Hero headline. Copy lives in `src/data/app.ts`.
+
+- **Phone Hero Fit**: Headline scales to stay on two lines and the video now fills whatever height is left, so the send-link button and note fit on small phones. On phones the buy-area headline finishes decrypting before the button appears.
+
 ### Currently Working On
 
 > Visual polish pass & atmosphere integration.

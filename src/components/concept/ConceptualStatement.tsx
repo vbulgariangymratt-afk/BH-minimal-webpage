@@ -10,6 +10,10 @@ import { ConceptMedusa } from './ConceptMedusa';
 import { ConceptHeadline } from './ConceptHeadline';
 import { ConceptPricing } from './ConceptPricing';
 
+const PHONE_MAX_WIDTH = 767;
+// On phones the headline is done by this point of the scroll, before the buy button shows up
+const PHONE_HEADLINE_DONE_AT = 0.45;
+
 /**
  * ConceptualStatement (MONEEEEY Section)
  * 
@@ -24,6 +28,7 @@ export function ConceptualStatement() {
   const sectionRef = useRef<HTMLElement>(null);
   const atmosphereRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [headlineProgress, setHeadlineProgress] = useState(0);
 
   const handlePurchaseClick = () => {
     captureEvent('checkout_initiated', { plan: PRICING_PLAN.id, price: PRICING_PLAN.price });
@@ -82,6 +87,8 @@ export function ConceptualStatement() {
       if (Math.abs(currentProgress - lastRenderedProgress) > 0.003) {
         lastRenderedProgress = currentProgress;
         setScrollProgress(currentProgress);
+        const headlineDoneAt = window.innerWidth <= PHONE_MAX_WIDTH ? PHONE_HEADLINE_DONE_AT : 1;
+        setHeadlineProgress(Math.min(1, currentProgress / headlineDoneAt));
       }
 
       if (currentProgress !== targetProgress) {
@@ -130,7 +137,7 @@ export function ConceptualStatement() {
         <ConceptShadow className="hidden lg:block" />
 
         {/* Layer 3: Top-Left Decrypting Multilingual Cypher Headline */}
-        <ConceptHeadline scrollProgress={scrollProgress} />
+        <ConceptHeadline scrollProgress={headlineProgress} />
 
         {/* Layer 4: Bottom-Right Minimal Pricing Prompt & Checkout Button */}
         <ConceptPricing

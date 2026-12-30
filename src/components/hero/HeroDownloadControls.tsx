@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { detectUserOS, GITHUB_DOWNLOADS, SupportedOS } from '@/integrations/github/downloads';
 import { captureEvent } from '@/integrations/posthog';
 import { Copy, Check } from 'lucide-react';
+import { SendToComputer } from './SendToComputer';
 
 const MAC_COMMAND = 'xattr -cr /Applications/Backbone\\ Hierarchy.app';
 
@@ -34,7 +35,7 @@ export function HeroDownloadControls() {
   return (
     <div className="relative z-10 flex flex-col items-start gap-3 w-full text-white select-none">
       {/* 2. Download Links (Code/Console Style with $ prefix) */}
-      <div className="flex items-center flex-wrap gap-x-6 gap-y-3 text-sm sm:text-base md:text-lg font-mono lowercase tracking-wider text-white">
+      <div className={`${detectedOS === 'unknown' ? 'hidden lg:flex' : 'flex'} items-center flex-wrap gap-x-6 gap-y-3 text-sm sm:text-base md:text-lg font-mono lowercase tracking-wider text-white`}>
         <a
           href={GITHUB_DOWNLOADS.macOS}
           download
@@ -110,10 +111,11 @@ export function HeroDownloadControls() {
       )}
 
       {/* Mobile-only notice */}
-      <div className="flex lg:hidden flex-col items-start gap-1 max-w-md pt-1 text-left text-white/90">
+      <div className="flex lg:hidden flex-col items-start gap-3 max-w-md pt-1 text-left text-white/90">
+        <SendToComputer />
         <p className="font-mono text-xs sm:text-[13px] leading-relaxed text-neutral-300">
           <span className="font-mono uppercase font-bold tracking-wider mr-1 text-red-500">&gt; yooo its for desktop</span>{' '}
-          sorry I haven’t build mobile version. Can u forgive me? 👉🏽👈🏽
+          sorry I haven’t built a mobile version. Can u forgive me? 👉🏽👈🏽
         </p>
       </div>
     </div>

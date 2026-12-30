@@ -100,7 +100,7 @@ export const ProblemsSplineTrack = forwardRef<HTMLDivElement, ProblemsSplineTrac
               </div>
 
               {/* Statement Text (Rock Salt Handwriting) */}
-              <h3 className="font-handwriting text-xl sm:text-2xl md:text-[26px] lg:text-[28px] text-white leading-[1.65] md:leading-[1.7] max-w-xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+              <h3 className="font-handwriting text-xl sm:text-2xl md:text-[26px] lg:text-[28px] text-white leading-[1.8] [word-spacing:0.4em] max-w-xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
                 {item.text}
               </h3>
             </div>

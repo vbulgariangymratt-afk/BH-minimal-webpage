@@ -213,6 +213,7 @@ export function LineSidebar({
         '--smoothing': `${smoothing}ms`,
       }}
       aria-label="Section Navigation"
+      data-active-section={activeIndex === null ? undefined : normalizedItems[activeIndex]?.sectionId}
     >
       <ul
         ref={listRef}

@@ -190,7 +190,7 @@ export function ProblemsMobile() {
                 </div>
 
                 {/* White Handwriting Statement */}
-                <h3 className="font-handwriting text-xl sm:text-2xl text-white leading-[1.65] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+                <h3 className="font-handwriting text-xl sm:text-2xl text-white leading-[1.8] [word-spacing:0.4em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
                   {item.text}
                 </h3>
               </div>

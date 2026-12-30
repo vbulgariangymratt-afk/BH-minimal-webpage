@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { Play, Pause, Volume2, VolumeX, RotateCcw, RotateCw } from 'lucide-react';
 import { HeroDownloadControls } from './HeroDownloadControls';
 import Image from 'next/image';
+import { APP_SUMMARY } from '@/data/app';
 
 type YouTubeCommandArg = string | number | boolean | Record<string, unknown>;
 
@@ -19,8 +20,9 @@ export function Hero() {
   const [isMuted, setIsMuted] = useState(false);
 
   const bgRef = useRef<HTMLDivElement>(null);
-  const h1Ref = useRef<HTMLHeadingElement>(null);
-  const mobileH1Ref = useRef<HTMLHeadingElement>(null);
+  const headlineRef = useRef<HTMLDivElement>(null);
+  const mobileHeadlineRef = useRef<HTMLDivElement>(null);
+  const mobileSummaryRef = useRef<HTMLParagraphElement>(null);
   const videoCardRef = useRef<HTMLDivElement>(null);
 
   const sendCommand = useCallback((func: string, args: YouTubeCommandArg[] = []) => {
@@ -182,11 +184,14 @@ export function Hero() {
 
       const transformValue = `translate3d(0, ${currentForegroundY.toFixed(2)}px, 0)`;
       
-      if (h1Ref.current) {
-        h1Ref.current.style.transform = transformValue;
+      if (headlineRef.current) {
+        headlineRef.current.style.transform = transformValue;
       }
-      if (mobileH1Ref.current) {
-        mobileH1Ref.current.style.transform = `translate3d(0, ${mobileHeadlineY.toFixed(2)}px, 0)`;
+      if (mobileHeadlineRef.current) {
+        mobileHeadlineRef.current.style.transform = `translate3d(0, ${mobileHeadlineY.toFixed(2)}px, 0)`;
+      }
+      if (mobileSummaryRef.current) {
+        mobileSummaryRef.current.style.transform = `translate3d(0, ${mobileHeadlineY.toFixed(2)}px, 0)`;
       }
       if (videoCardRef.current) {
         videoCardRef.current.style.transform = transformValue;
@@ -249,43 +254,50 @@ export function Hero() {
       </div>
 
       {/* 2. Content Row */}
-      <div className="w-full flex-1 flex flex-col lg:flex-row justify-start lg:justify-between gap-4 sm:gap-5 lg:gap-8 pb-1 sm:pb-2">
+      <div className="w-full flex-1 min-h-0 lg:min-h-[auto] flex flex-col lg:flex-row justify-start lg:justify-between gap-4 sm:gap-5 lg:gap-8 pb-1 sm:pb-2">
 
         {/* DESKTOP ONLY: original left column, headline + downloads together, untouched */}
         <div className="hidden lg:flex lg:flex-col items-start gap-4 max-w-xl xl:max-w-2xl text-left select-none self-end">
-          <div className="text-left pointer-events-none">
+          <div ref={headlineRef} className="text-left pointer-events-none text-white mix-blend-difference">
             <h1
-              ref={h1Ref}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.85rem] font-bold tracking-tight text-white mix-blend-difference leading-[0.96] text-left"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.85rem] font-bold tracking-tight leading-[0.96] text-left"
             >
               Prosthetic brain for ADHD<br />
               founders &amp; entrepreneurs
             </h1>
           </div>
+          {/* Outside the blended headline: color inversion disappears on mid-brown */}
+          <p className="relative max-w-md text-base xl:text-lg font-medium leading-snug text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_0_18px_rgba(0,0,0,0.8)]">{APP_SUMMARY}</p>
           <HeroDownloadControls />
         </div>
 
         {/* MOBILE ONLY: headline, shown first */}
-        <div className="lg:hidden order-1 w-full text-left pointer-events-none pt-0">
+        <div ref={mobileHeadlineRef} className="lg:hidden order-1 w-full text-left pointer-events-none pt-0 text-white mix-blend-difference">
           <h1
-            ref={mobileH1Ref}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mix-blend-difference leading-[0.96] text-left"
+            className="text-[clamp(1.375rem,6.7vw,1.875rem)] sm:text-4xl md:text-5xl font-bold tracking-tight leading-[0.96] text-left"
           >
             Prosthetic brain for ADHD<br />
             founders &amp; entrepreneurs
           </h1>
         </div>
+        <p
+          ref={mobileSummaryRef}
+          className="lg:hidden order-1 -mt-2 text-sm sm:text-base font-medium leading-snug text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_0_18px_rgba(0,0,0,0.8)]"
+        >
+          {APP_SUMMARY}
+        </p>
 
-        {/* Video Container - single instance, reordered on mobile only */}
+        {/* Video Container - single instance, reordered on mobile only. On phones it fills the space the text leaves,
+            so the button below always fits; the vw cap keeps it narrower than the screen */}
         <div
           ref={videoCardRef}
-          className="order-2 lg:order-none relative lg:self-center w-auto h-[56dvh] max-h-[490px] sm:max-h-[540px] aspect-[9/16] mx-auto lg:mx-0 lg:w-auto lg:max-w-none lg:h-[86vh] lg:max-h-[820px] lg:min-h-[540px] rounded-[30px] overflow-hidden shadow-[0_35px_80px_rgba(0,0,0,0.55)] border border-black/20 bg-black/60 backdrop-blur-xl shrink-0 mr-auto lg:mr-52 xl:mr-64 my-0 lg:my-auto"
+          className="order-2 lg:order-none relative lg:self-center w-auto flex-1 lg:flex-none min-h-[265px] max-h-[min(620px,150vw)] aspect-[9/16] mx-auto lg:mx-0 lg:w-auto lg:max-w-none lg:h-[86vh] lg:max-h-[820px] lg:min-h-[540px] rounded-[30px] overflow-hidden shadow-[0_35px_80px_rgba(0,0,0,0.55)] border border-black/20 bg-black/60 backdrop-blur-xl mr-auto lg:mr-52 xl:mr-64 my-0 lg:my-auto"
         >
           <iframe
             ref={iframeRef}
             src={`https://www.youtube-nocookie.com/embed/rLS6HowwDwo?autoplay=0&loop=1&playlist=rLS6HowwDwo&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&cc_lang_pref=none&enablejsapi=1&origin=${encodeURIComponent(SITE_ORIGIN)}`}
             title="Backbone Hero Video"
-            className="w-full h-full border-0"
+            className="absolute inset-0 w-full h-full border-0"
             allow="autoplay; encrypted-media"
             referrerPolicy="strict-origin-when-cross-origin"
           />
